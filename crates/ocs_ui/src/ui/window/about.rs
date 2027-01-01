@@ -111,7 +111,7 @@ pub fn report(build: &ocs_base::BuildInfo) -> String {
     let sys = system_info();
     #[allow(unused_mut)]
     let mut out = format!(
-        "Open CAD Studio v{}\nRevision: {}\nCommit date: {}\nProfile: {}\nFeatures: {}\n\n\
+        "SMCAD-CAM v{}\nRevision: {}\nCommit date: {}\nProfile: {}\nFeatures: {}\n\n\
          [System]\nOS: {} ({} {})\nCPU: {}\nLogical processors: {}\nRAM: {} total, {} available\n",
         build.full_version,
         build.revision,
@@ -188,18 +188,19 @@ pub fn view_window(
     } else {
         Length::Fixed(148.0)
     };
-    let logo = svg(svg::Handle::from_memory(include_bytes!(
-        "../../../../../assets/logo.svg"
-    )))
+    let logo = iced::widget::image(iced::widget::image::Handle::from_bytes(
+        include_bytes!("../../../../../assets/smcad-cam-isotipo.png").as_slice(),
+    ))
     .width(Length::Fixed(72.0))
-    .height(Length::Fixed(72.0));
+    .height(Length::Fixed(72.0))
+    .content_fit(iced::ContentFit::Contain);
 
     let hero = container(
         row![
             logo,
             column![
-                text("Open CAD Studio").size(28).style(primary_style),
-                text(t!("CAD application for Architecture & Engineering"))
+                text("SMCAD-CAM").size(28).style(primary_style),
+                text(t!("CAD/CAM para manufactura"))
                     .size(11)
                     .style(muted_style),
                 text(version.clone()).size(13),
@@ -251,6 +252,9 @@ pub fn view_window(
     container(
         column![
             hero,
+            text("SMCAD-CAM es software libre bajo GPL-3.0-or-later, basado en OpenCAD Studio. Avisos de copyright y de terceros: LICENSE y THIRD_PARTY.md.")
+                .size(11)
+                .style(muted_style),
             metadata,
             build_info,
             system,
