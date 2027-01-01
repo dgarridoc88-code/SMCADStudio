@@ -10,7 +10,7 @@
 //!     per-app default-programs dialog via
 //!     `IApplicationAssociationRegistrationUI::LaunchAdvancedAssociationUI`,
 //!     passing the RegisteredApplications name the MSI registered
-//!     ("Open CAD Studio"). The user confirms there.
+//!     ("SMCAD-CAM"). The user confirms there.
 //!   * Linux — `xdg-mime default` writes the association into the user's
 //!     `mimeapps.list`; no separate consent step. The .desktop file already
 //!     declares the matching `MimeType=` entries.
@@ -27,7 +27,7 @@
 /// `CFBundleIdentifier` in packaging/Info.plist and the installed `*.desktop`
 /// basename.
 #[cfg(any(target_os = "macos", target_os = "linux"))]
-pub const APP_ID: &str = "io.github.HakanSeven12.OpenCadStudio";
+pub const APP_ID: &str = "mx.smcadcam.app";
 
 /// Silently register this app as *a* handler (not necessarily the default) for
 /// .dwg / .dxf, so it appears in the OS "Open with" list. Unlike
@@ -187,7 +187,7 @@ mod windows_impl {
     }
 
     // Must match the RegisteredApplications value name in packaging/windows/main.wxs.
-    const APP_REGISTRY_NAME: &str = "Open CAD Studio";
+    const APP_REGISTRY_NAME: &str = "SMCAD-CAM";
 
     pub(super) fn set_default() -> Result<String, String> {
         unsafe {
@@ -249,7 +249,7 @@ mod windows_impl {
             .spawn()
             .ok()?;
         Some(
-            "Opened Settings → Default apps — choose Open CAD Studio for .dwg / .dxf there."
+            "Opened Settings → Default apps — choose SMCAD-CAM for .dwg / .dxf there."
                 .to_string(),
         )
     }
@@ -268,7 +268,7 @@ mod windows_impl {
             r"Software\Classes\OpenCADStudio.DWG",
             r"Software\Classes\OpenCADStudio.DXF",
             r"Software\Classes\OpenCADStudio.BAK",
-            r"Software\Open CAD Studio",
+            r"Software\SMCAD-CAM",
         ] {
             let w = wide(key);
             unsafe {
@@ -388,7 +388,7 @@ mod windows_impl {
     ///   * an `Applications\OpenCADStudio.exe` entry → listed under "Open with";
     ///   * ProgIDs + a Capabilities / RegisteredApplications block → the app is
     ///     a default-app candidate, so the in-app "set as default" prompt's OS
-    ///     dialog (LaunchAdvancedAssociationUI "Open CAD Studio") finds it.
+    ///     dialog (LaunchAdvancedAssociationUI "SMCAD-CAM") finds it.
     pub(super) fn register_handler() -> Result<(), String> {
         let exe = std::env::current_exe().map_err(|e| e.to_string())?;
         let exe = exe.to_string_lossy().to_string();
@@ -400,7 +400,7 @@ mod windows_impl {
             None,
             &format!("\"{exe}\" \"%1\""),
         )?;
-        set_string(APP_BASE, Some("FriendlyAppName"), "Open CAD Studio")?;
+        set_string(APP_BASE, Some("FriendlyAppName"), "SMCAD-CAM")?;
         // DefaultIcon is what Windows uses to show the app icon in the
         // "Open with" context-menu list and the "Choose another app" picker.
         set_string(
@@ -448,9 +448,9 @@ mod windows_impl {
         // Mirrors the MSI's DefaultPrograms component, but per-user, so the
         // portable build is a Default-Apps candidate too. The value name in
         // RegisteredApplications must equal the name passed to
-        // LaunchAdvancedAssociationUI ("Open CAD Studio").
-        const CAP: &str = r"Software\Open CAD Studio\Capabilities";
-        set_string(CAP, Some("ApplicationName"), "Open CAD Studio")?;
+        // LaunchAdvancedAssociationUI ("SMCAD-CAM").
+        const CAP: &str = r"Software\SMCAD-CAM\Capabilities";
+        set_string(CAP, Some("ApplicationName"), "SMCAD-CAM")?;
         set_string(
             CAP,
             Some("ApplicationDescription"),
@@ -473,8 +473,8 @@ mod windows_impl {
         )?;
         set_string(
             r"Software\RegisteredApplications",
-            Some("Open CAD Studio"),
-            r"Software\Open CAD Studio\Capabilities",
+            Some("SMCAD-CAM"),
+            r"Software\SMCAD-CAM\Capabilities",
         )?;
         Ok(())
     }
@@ -604,7 +604,7 @@ mod linux_impl {
     /// translated Comment/Keywords that scripts/export-locales.py maintains,
     /// and a StartupWMClass equal to APP_ID, which is the X11 WM_CLASS iced
     /// gives the window (see `boot` in app/mod.rs).
-    const PACKAGED_DESKTOP_ENTRY: &str = include_str!("../../../../packaging/OpenCADStudio.desktop");
+    const PACKAGED_DESKTOP_ENTRY: &str = include_str!("../../../../packaging/mx.smcadcam.app.desktop");
 
     /// The packaged .desktop entry with `Exec=` pointed at `exec`. The
     /// packaged `Exec=OpenCADStudio` relies on PATH, which a portable binary
@@ -900,7 +900,7 @@ mod linux_impl {
             .status()
             .map_err(|e| format!("could not run xdg-mime: {e}"))?;
         if status.success() {
-            Ok("Open CAD Studio is now the default for .dwg and .dxf files.".to_string())
+            Ok("SMCAD-CAM is now the default for .dwg and .dxf files.".to_string())
         } else {
             Err(format!("xdg-mime exited with {status}"))
         }
@@ -1043,7 +1043,7 @@ mod macos_impl {
         }
         unsafe { CFRelease(bundle as *const c_void) };
         match last_err {
-            None => Ok("Open CAD Studio is now the default for .dwg and .dxf files.".to_string()),
+            None => Ok("SMCAD-CAM is now the default for .dwg and .dxf files.".to_string()),
             Some(e) => Err(e),
         }
     }
