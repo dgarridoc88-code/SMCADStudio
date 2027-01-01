@@ -226,6 +226,10 @@ pub static ST_CLEANSCREEN: &[u8] = include_bytes!("../../../assets/icons/status/
 
 /// The application logo, as the window icon and the About dialog show it.
 pub const LOGO: &[u8] = include_bytes!("../../../assets/logo.svg");
+/// SMCAD-CAM isotipo (PNG, transparent), as supplied by the product owner.
+pub const LOGO_PNG: &[u8] = include_bytes!("../../../assets/smcad-cam-isotipo.png");
+/// SMCAD-CAM lockup (PNG, transparent).
+pub const LOCKUP_PNG: &[u8] = include_bytes!("../../../assets/smcad-cam-logo.png");
 
 /// MTP menu icon: modal 2-pick modifier, not a persistent `SnapType` mode.
 pub fn mtp_icon() -> &'static [u8] {
