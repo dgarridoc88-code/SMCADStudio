@@ -11,14 +11,14 @@ here=$(cd "$(dirname "$0")" && pwd)
 sdk=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
 tools=$(ls -d "$sdk"/build-tools/* | sort -V | tail -1)
 jar=$(ls -d "$sdk"/platforms/android-* | sort -V | tail -1)/android.jar
-apk=${CARGO_TARGET_DIR:-$here/../target}/release/apk/OpenCADStudio.apk
+apk=${CARGO_TARGET_DIR:-$here/../target}/release/apk/SMCAD-CAM.apk
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
 cargo apk build --release -p ocs-android --target "$target"
 
 javac -nowarn -source 8 -target 8 -bootclasspath "$jar" -d "$work/classes" \
-  "$here"/java/org/opencadstudio/app/*.java
+  "$here"/java/mx/smcadcam/app/*.java
 "$tools/d8" --release --min-api 26 --lib "$jar" --output "$work" \
   $(find "$work/classes" -name '*.class')
 (cd "$work" && "$tools/aapt" add "$apk" classes.dex >/dev/null)
