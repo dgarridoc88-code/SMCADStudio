@@ -24,8 +24,8 @@ rust-embed = { version = "8", features = ["debug-embed"] }
 winit = { git = "https://github.com/iced-rs/winit.git", rev = "05b8ff17a06562f0a10bb46e6eaacbe2a95cb5ed", default-features = false, features = ["android-native-activity"] }
 
 [package.metadata.android]
-package = "org.opencadstudio.app"
-apk_name = "OpenCADStudio"
+package = "mx.smcadcam.app"
+apk_name = "SMCAD-CAM"
 build_targets = ["x86_64-linux-android", "aarch64-linux-android"]
 runtime_libs = "runtime_libs"
 resources = "res"
@@ -36,9 +36,9 @@ min_sdk_version = 26
 target_sdk_version = 34
 
 [package.metadata.android.application]
-label = "Open CAD Studio"
+label = "SMCAD-CAM"
 icon = "@mipmap/ic_launcher"
-# OcsActivity (java/, added by build-apk.sh): NativeActivity plus the file
+# SmcadActivity (java/, added by build-apk.sh): NativeActivity plus the file
 # picker and links.
 has_code = true
 # Below the status bar, and resized above the soft keyboard: a full screen
@@ -51,7 +51,7 @@ theme = "@android:style/Theme.Black.NoTitleBar"
 name = "android.permission.INTERNET"
 
 [package.metadata.android.application.activity]
-name = "org.opencadstudio.app.OcsActivity"
+name = "mx.smcadcam.app.SmcadActivity"
 config_changes = "orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|uiMode"
 orientation = "unspecified"
 exported = true
