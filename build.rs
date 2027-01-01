@@ -85,7 +85,7 @@ fn main() {
     // Bounded selection UI construction exceeds the 1 MiB default in release;
     // link every profile explicitly because rustflags may be overridden/bypassed.
     if std::env::var("TARGET").is_ok_and(|t| t.ends_with("-pc-windows-msvc")) {
-        println!("cargo:rustc-link-arg-bin=OpenCADStudio=/STACK:16777216");
+        println!("cargo:rustc-link-arg-bin=SMCAD-CAM=/STACK:16777216");
     }
     let mut features: Vec<String> = std::env::vars()
         .filter_map(|(name, value)| {
@@ -113,6 +113,10 @@ fn main() {
             res.set_icon("packaging/windows/AppIcon.ico");
             res.set("ProductVersion", &full_version);
             res.set("FileVersion", &app_version);
+            res.set("ProductName", "SMCAD-CAM");
+            res.set("CompanyName", "SMCAD-CAM");
+            res.set("FileDescription", "SMCAD-CAM");
+            res.set("OriginalFilename", "SMCAD-CAM.exe");
             if let Err(e) = res.compile() {
                 panic!("failed to embed Windows icon: {e}");
             }
