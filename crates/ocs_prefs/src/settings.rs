@@ -1425,7 +1425,7 @@ impl Default for UserSettings {
             check_missing_fonts: true,
             trusted_servers: Vec::new(),
             allow_all_servers: false,
-            check_updates_at_startup: true,
+            check_updates_at_startup: false,
             install_updates_automatically: false,
             app_menu_recent: true,
             start_recent: true,
@@ -1480,8 +1480,8 @@ impl Default for UserSettings {
             pick_first: true,
             scale_pick_mode: 0,
             // 0: a unitless block keeps its size by default (#706).
-            insunits_def_source: 0,
-            insunits_def_target: 0,
+            insunits_def_source: 4, // SMCAD-CAM default: millimetres.
+            insunits_def_target: 4, // SMCAD-CAM default: millimetres.
             quick_properties: false,
             quick_properties_float: false,
             quick_properties_pos: [40.0, 40.0],
@@ -1494,7 +1494,7 @@ impl Default for UserSettings {
             rollover_opacity: 100,
             rollover_selection_set: 2,
             rollover_params: true,
-            language: crate::i18n::Language::default(),
+            language: crate::i18n::Language::EsEs, // SMCAD-CAM default: Spanish (Mexico market).
             cliprompt_lines: 3,
             commandline_fade_ms: 3000,
             command_line_opacity: 80,
