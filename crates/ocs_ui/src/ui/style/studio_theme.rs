@@ -17,7 +17,7 @@ use iced::{Color, Theme};
 pub const STUDIO_DARK: &str = "Studio Dark";
 
 /// Model-space canvas for [`STUDIO_DARK`]: a shade darker than the chrome.
-pub const STUDIO_DARK_CANVAS: [u8; 3] = [0x21, 0x28, 0x30];
+pub const STUDIO_DARK_CANVAS: [u8; 3] = [0x0C, 0x24, 0x3C]; // SMCAD-CAM deep navy
 
 pub(crate) fn rgb(hex: u32) -> Color {
     Color::from_rgb8(
@@ -35,7 +35,7 @@ pub fn studio_dark() -> Theme {
         Seed {
             background: rgb(0x2A_313C),
             text: rgb(0xDF_E3E9),
-            primary: rgb(0x3E_A6FF),
+            primary: rgb(0x7D_BEDC), // SMCAD-CAM steel celeste
             success: rgb(0x3E_CF6E),
             warning: rgb(0xF5_C84B),
             danger: rgb(0xF2_645F),
